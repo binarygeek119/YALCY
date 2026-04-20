@@ -23,6 +23,9 @@ public class SettingsContainer
     public ushort UdpListenPort { get; set; }
     public ushort OpenRgbServerPort { get; set; }
     public string? OpenRgbServerIp { get; set; }
+    public string? HomeAssistantUrl { get; set; }
+    public string? HomeAssistantToken { get; set; }
+    public string? HomeAssistantLightEntityIds { get; set; }
     public string? SacnAdapterIp { get; set; }
     public bool CloseToTrayOnClose { get; set; }
 }
@@ -56,6 +59,9 @@ internal static class SettingsManager
         UdpListenPort = 0,
         OpenRgbServerPort = 0,
         OpenRgbServerIp = "",
+        HomeAssistantUrl = "",
+        HomeAssistantToken = "",
+        HomeAssistantLightEntityIds = "",
         SacnAdapterIp = "",
         CloseToTrayOnClose = false,
     };
@@ -68,6 +74,7 @@ internal static class SettingsManager
     public static bool SerialEnabledSettingIsEnabled { get; set; }
     public static bool OpenRgbEnabledSettingIsEnabled { get; set; }
     public static bool LifxEnabledSettingIsEnabled { get; set; }
+    public static bool HomeAssistantEnabledSettingIsEnabled { get; set; }
     public static int BpmChannelSettingValue { get; private set; }
     public static int CueChangeChannelSettingValue { get; private set; }
     public static int PostProcessingChannelSettingValue { get; private set; }
@@ -104,6 +111,9 @@ internal static class SettingsManager
     public static ushort UdpListenPort { get; set; }
     public static ushort OpenRgbServerPort { get; set; }
     public static string? OpenRgbServerIp { get; set; }
+    public static string? HomeAssistantUrl { get; set; }
+    public static string? HomeAssistantToken { get; set; }
+    public static string? HomeAssistantLightEntityIds { get; set; }
     public static string? SacnAdapterIp { get; set; }
     public static bool CloseToTrayOnClose { get; set; }
     public static IReadOnlyList<LifxZoneAssignmentSetting> LifxZoneAssignments { get; private set; } =
@@ -128,6 +138,7 @@ internal static class SettingsManager
         settings.CurrentEnableSettings.Add(mainViewModel.OpenRgbEnabledSetting);
         settings.CurrentEnableSettings.Add(mainViewModel.SerialEnabledSetting);
         settings.CurrentEnableSettings.Add(mainViewModel.LifxEnabledSetting);
+        settings.CurrentEnableSettings.Add(mainViewModel.HomeAssistantEnabledSetting);
 
         settings.CurrentSingleSettings.Add(mainViewModel.BpmChannelSetting);
         settings.CurrentSingleSettings.Add(mainViewModel.CueChangeChannelSetting);
@@ -168,6 +179,9 @@ internal static class SettingsManager
 
         settings.OpenRgbServerIp = mainViewModel.OpenRgbServerIp;
         settings.OpenRgbServerPort = mainViewModel.OpenRgbServerPort;
+        settings.HomeAssistantUrl = mainViewModel.HomeAssistantUrl;
+        settings.HomeAssistantToken = mainViewModel.HomeAssistantToken;
+        settings.HomeAssistantLightEntityIds = mainViewModel.HomeAssistantLightEntityIds;
         settings.SacnAdapterIp = mainViewModel.SelectedSacnAdapter?.IpAddress;
         settings.CloseToTrayOnClose = mainViewModel.CloseToTrayOnClose;
 
@@ -230,6 +244,10 @@ internal static class SettingsManager
 
                     case "LIFX Enabled":
                         LifxEnabledSettingIsEnabled = enable.IsEnabled;
+                        break;
+
+                    case "Home Assistant Enabled":
+                        HomeAssistantEnabledSettingIsEnabled = enable.IsEnabled;
                         break;
                 }
             }
@@ -376,6 +394,9 @@ internal static class SettingsManager
 
             OpenRgbServerIp = container.OpenRgbServerIp;
             OpenRgbServerPort = container.OpenRgbServerPort;
+            HomeAssistantUrl = container.HomeAssistantUrl;
+            HomeAssistantToken = container.HomeAssistantToken;
+            HomeAssistantLightEntityIds = container.HomeAssistantLightEntityIds;
             SacnAdapterIp = container.SacnAdapterIp;
             CloseToTrayOnClose = container.CloseToTrayOnClose;
         }
@@ -391,6 +412,7 @@ internal static class SettingsManager
             OpenRgbEnabledSettingIsEnabled = true;
             SerialEnabledSettingIsEnabled = true;
             LifxEnabledSettingIsEnabled = false;
+            HomeAssistantEnabledSettingIsEnabled = false;
 
             BpmChannelSettingValue = 57;
             CueChangeChannelSettingValue = 58;
@@ -434,6 +456,9 @@ internal static class SettingsManager
 
             OpenRgbServerIp = "127.0.0.1";
             OpenRgbServerPort = 6742;
+            HomeAssistantUrl = "http://homeassistant.local:8123";
+            HomeAssistantToken = "";
+            HomeAssistantLightEntityIds = "";
             SacnAdapterIp = "";
             CloseToTrayOnClose = false;
         }

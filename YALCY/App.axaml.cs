@@ -153,6 +153,20 @@ public class App : Application
 
         try
         {
+            await mainViewModel.HomeAssistantTalker.EnableHomeAssistantAsync(
+                mainViewModel.HomeAssistantEnabledSetting.IsEnabled,
+                mainViewModel.HomeAssistantUrl,
+                mainViewModel.HomeAssistantToken,
+                mainViewModel.HomeAssistantLightEntityIds,
+                mainViewModel);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error initializing Home Assistant: {ex.Message}");
+        }
+
+        try
+        {
             await mainViewModel.UdpIntake.EnableUdpIntake(mainViewModel.UdpEnableSetting.IsEnabled, mainViewModel);
         }
         catch (Exception ex)

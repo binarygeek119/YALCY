@@ -30,7 +30,8 @@ public partial class StatusFooter : UserControl
         { "Serial", "#808080" },
         { "Hue", "#808080" },
         { "LIFX", "#808080" },
-        { "OpenRGB", "#808080" }
+        { "OpenRGB", "#808080" },
+        { "Home Assistant", "#808080" }
     };
 
     // References to the status ellipses
@@ -42,6 +43,7 @@ public partial class StatusFooter : UserControl
     private Ellipse? _hueStatusEllipse;
     private Ellipse? _lifxStatusEllipse;
     private Ellipse? _openRgbStatusEllipse;
+    private Ellipse? _homeAssistantStatusEllipse;
 
     public StatusFooter()
     {
@@ -56,6 +58,7 @@ public partial class StatusFooter : UserControl
         _hueStatusEllipse = this.FindControl<Ellipse>("HueStatusEllipse");
         _lifxStatusEllipse = this.FindControl<Ellipse>("LifxStatusEllipse");
         _openRgbStatusEllipse = this.FindControl<Ellipse>("OpenRgbStatusEllipse");
+        _homeAssistantStatusEllipse = this.FindControl<Ellipse>("HomeAssistantStatusEllipse");
         
         // Subscribe to status change events
         StatusColorChanged += OnStatusColorChanged;
@@ -106,6 +109,7 @@ public partial class StatusFooter : UserControl
             "HUE" => _hueStatusEllipse,
             "LIFX" => _lifxStatusEllipse,
             "OPENRGB" => _openRgbStatusEllipse,
+            "HOME ASSISTANT" => _homeAssistantStatusEllipse,
             _ => null
         };
     }

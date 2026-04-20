@@ -13,6 +13,7 @@ using OpenRGB.NET;
 using ReactiveUI;
 using YALCY.Integrations.DMX;
 using YALCY.Integrations.Hue;
+using YALCY.Integrations.HomeAssistant;
 using YALCY.Integrations.Lifx;
 using YALCY.Integrations.OpenRGB;
 using YALCY.Integrations.RB3E;
@@ -42,9 +43,11 @@ public partial class MainWindowViewModel : ViewModelBase, INotifyPropertyChanged
     public EnableSetting OpenRgbEnabledSetting { get; set; }
     public EnableSetting SerialEnabledSetting { get; set; }
     public EnableSetting LifxEnabledSetting { get; set; }
+    public EnableSetting HomeAssistantEnabledSetting { get; set; }
     public readonly UsbDeviceMonitor UsbDeviceMonitor;
     public readonly HueTalker HueTalker;
     public readonly LifxTalker LifxTalker;
+    public readonly HomeAssistantTalker HomeAssistantTalker;
     public readonly DmxTalker DmxTalker;
     public readonly StageKitTalker StageKitTalker;
     public readonly Rb3eTalker Rb3ETalker;
@@ -70,6 +73,7 @@ public partial class MainWindowViewModel : ViewModelBase, INotifyPropertyChanged
 
         HueTalker = new HueTalker();
         LifxTalker = new LifxTalker();
+        HomeAssistantTalker = new HomeAssistantTalker();
         DmxTalker = new DmxTalker();
         StageKitTalker = new StageKitTalker();
         Rb3ETalker = new Rb3eTalker();
@@ -89,6 +93,7 @@ public partial class MainWindowViewModel : ViewModelBase, INotifyPropertyChanged
         //FeedInRb3eSettings();
         FeedInHueSettings();
         FeedInLifxSettings();
+        FeedInHomeAssistantSettings();
         FeedInOpenRgbSettings();
         FeedInAppSettings();
 
@@ -186,6 +191,20 @@ public partial class MainWindowViewModel : ViewModelBase, INotifyPropertyChanged
             async (isEnabled) => OpenRgbTalker.EnableOpenRgbTalker(isEnabled, OpenRgbServerIp, OpenRgbServerPort),
             "Enable or disable output to a OpenRGB client"
         );
+
+        HomeAssistantEnabledSetting = new EnableSetting(
+            "Home Assistant Enabled",
+            SettingsManager.HomeAssistantEnabledSettingIsEnabled,
+            "YALCY is talking Home Assistant!",
+            "YALCY is NOT talking to Home Assistant!",
+            async (isEnabled) => await HomeAssistantTalker.EnableHomeAssistantAsync(
+                isEnabled,
+                HomeAssistantUrl,
+                HomeAssistantToken,
+                HomeAssistantLightEntityIds,
+                this),
+            "Enable or disable output to Home Assistant light entities"
+        );
     }
 
     private void FeedInAppSettings()
@@ -199,6 +218,14 @@ public partial class MainWindowViewModel : ViewModelBase, INotifyPropertyChanged
         DiscoverLifxDevicesCommand = ReactiveCommand.CreateFromTask(() => LifxTalker.DiscoverDevicesAsync(this));
         ConnectToOpenRgbServerCommand = ReactiveCommand.CreateFromTask(() =>
             OpenRgbTalker.ConnectToOpenRgbServerAsync(OpenRgbServerIp, OpenRgbServerPort));
+        ValidateHomeAssistantCommand = ReactiveCommand.CreateFromTask(() =>
+            HomeAssistantTalker.ValidateHomeAssistantAsync(HomeAssistantUrl, HomeAssistantToken, HomeAssistantLightEntityIds, this));
+        SaveHomeAssistantSettingsCommand = ReactiveCommand.Create(() =>
+        {
+            SettingsManager.SaveSettings(this);
+            HomeAssistantStatus = "Home Assistant status: Settings saved.";
+            HomeAssistantMessage = string.Empty;
+        });
     }
 
     private async void ShutdownRequested(object? sender, ShutdownRequestedEventArgs e)
@@ -234,6 +261,9 @@ public partial class MainWindowViewModel : ViewModelBase, INotifyPropertyChanged
 
         // Turn off the LIFX Talker
         await LifxTalker.EnableLifxLan(false, this);
+
+        // Turn off the Home Assistant talker
+        await HomeAssistantTalker.EnableHomeAssistantAsync(false, HomeAssistantUrl, HomeAssistantToken, HomeAssistantLightEntityIds, this);
 
         // Turn off the USB device monitor
         UsbDeviceMonitor.StopUsbDeviceMonitor();

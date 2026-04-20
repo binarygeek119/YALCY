@@ -46,6 +46,10 @@
                               Content="{Binding OpenRgbEnabledSetting.ToggleButtonContent}"
                               IsChecked="{Binding OpenRgbEnabledSetting.IsEnabled, Mode=TwoWay}"
                               Margin="5" />
+                <ToggleButton ToolTip.Tip="{Binding HomeAssistantEnabledSetting.ToolTip}"
+                              Content="{Binding HomeAssistantEnabledSetting.ToggleButtonContent}"
+                              IsChecked="{Binding HomeAssistantEnabledSetting.IsEnabled, Mode=TwoWay}"
+                              Margin="5" />
             </UniformGrid>
 
             <TextBlock Text="Window" FontWeight="SemiBold" />

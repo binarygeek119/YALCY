@@ -120,6 +120,22 @@ public class HeadlessHost : IDisposable
             Console.WriteLine("  OpenRGB: Disabled");
         }
 
+        // Initialize Home Assistant lights
+        if (ViewModel.HomeAssistantEnabledSetting.IsEnabled)
+        {
+            await ViewModel.HomeAssistantTalker.EnableHomeAssistantAsync(
+                true,
+                ViewModel.HomeAssistantUrl,
+                ViewModel.HomeAssistantToken,
+                ViewModel.HomeAssistantLightEntityIds,
+                ViewModel);
+            Console.WriteLine("  Home Assistant: Enabled");
+        }
+        else
+        {
+            Console.WriteLine("  Home Assistant: Disabled");
+        }
+
         Console.WriteLine("Initialization complete.");
     }
 

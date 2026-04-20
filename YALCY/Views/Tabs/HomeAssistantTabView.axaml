@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:YALCY.ViewModels"
+             x:Class="YALCY.Views.Tabs.HomeAssistantTabView"
+             x:DataType="vm:MainWindowViewModel"
+             mc:Ignorable="d">
+    <StackPanel Margin="5" Spacing="8">
+        <ToggleButton ToolTip.Tip="{Binding HomeAssistantEnabledSetting.ToolTip}"
+                      Content="{Binding HomeAssistantEnabledSetting.ToggleButtonContent}"
+                      IsChecked="{Binding HomeAssistantEnabledSetting.IsEnabled, Mode=TwoWay}"
+                      Margin="5" />
+
+        <TextBlock Text="Setup needed:" Margin="5,0,5,0" />
+        <TextBlock Text="1) Add your Tuya lights to Home Assistant first (Tuya integration)." Margin="5,0,5,0" TextWrapping="Wrap" />
+        <TextBlock Text="2) Create a Home Assistant long-lived access token." Margin="5,0,5,0" TextWrapping="Wrap" />
+        <TextBlock Text="3) Add up to 8 entity ids (comma-separated), mapped to Stage Kit bit positions 0-7." Margin="5,0,5,0" TextWrapping="Wrap" />
+
+        <Grid Margin="5,0,5,0"
+              ColumnDefinitions="170,*">
+            <TextBlock Grid.Column="0" Text="Home Assistant URL:" VerticalAlignment="Center" />
+            <TextBox Grid.Column="1" Text="{Binding HomeAssistantUrl}" Watermark="http://homeassistant.local:8123" />
+        </Grid>
+
+        <Grid Margin="5,0,5,0"
+              ColumnDefinitions="170,*">
+            <TextBlock Grid.Column="0" Text="Long-lived token:" VerticalAlignment="Center" />
+            <TextBox Grid.Column="1" Text="{Binding HomeAssistantToken}" />
+        </Grid>
+
+        <Grid Margin="5,0,5,0"
+              ColumnDefinitions="170,*">
+            <TextBlock Grid.Column="0" Text="Light entity ids:" VerticalAlignment="Top" />
+            <TextBox Grid.Column="1"
+                     Text="{Binding HomeAssistantLightEntityIds}"
+                     AcceptsReturn="True"
+                     MinHeight="80"
+                     Watermark="light.living_room, switch.accent_lamp" />
+        </Grid>
+
+        <Button Content="Validate Home Assistant connection"
+                Command="{Binding ValidateHomeAssistantCommand}"
+                Margin="5,0,5,0"
+                HorizontalAlignment="Left" />
+        <Button Content="Save Home Assistant settings"
+                Command="{Binding SaveHomeAssistantSettingsCommand}"
+                Margin="5,0,5,0"
+                HorizontalAlignment="Left" />
+
+        <TextBlock Text="{Binding HomeAssistantStatus}" Margin="5,0,5,0" TextWrapping="Wrap" />
+        <TextBlock Text="{Binding HomeAssistantMessage}" Margin="5,0,5,0" Foreground="Red" TextWrapping="Wrap" />
+    </StackPanel>
+</UserControl>

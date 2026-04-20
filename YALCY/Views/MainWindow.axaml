@@ -113,6 +113,9 @@
             <TabItem Header="openRGB">
                 <tabs:OpenRgbTabView />
             </TabItem>
+            <TabItem Header="Home Assistant">
+                <tabs:HomeAssistantTabView />
+            </TabItem>
             <TabItem Header="Settings">
                 <tabs:SettingsTabView />
             </TabItem>
